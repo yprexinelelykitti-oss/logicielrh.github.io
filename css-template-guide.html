@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template CSS - Gestion RH</title>
+    
+    <!-- ============================================
+         STYLES - ORDRE D'INTÉGRATION IMPORTANT
+         ============================================ -->
+    
+    <!-- 1. Style général et variables -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- 2. Styles spécifiques au dashboard/contenu -->
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/tables.css">
+    
+    <!-- 3. Responsive design -->
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- 4. Styles d'impression -->
+    <link rel="stylesheet" href="css/print.css">
+    
+    <!-- 5. Thème (clair par défaut) -->
+    <link rel="stylesheet" href="css/themes/light.css">
+    <!-- Pour thème sombre, remplacer par:
+    <link rel="stylesheet" href="css/themes/dark.css">
+    -->
+    
+    <style>
+        /* Exemples d'utilisation personnalisée (optionnel) */
+        .custom-example {
+            padding: var(--spacing-lg);
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border-radius: var(--border-radius-lg);
+            margin: var(--spacing-lg) 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================
+         GUIDE D'UTILISATION DES CLASSES CSS
+         ============================================ -->
+    
+    <div class="container">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <h2>Exemple Menu</h2>
+            <ul class="nav-menu">
+                <li><a href="#" class="active">📊 Tableau de Bord</a></li>
+                <li><a href="#">👥 Employés</a></li>
+                <li><a href="#">📋 Contrats</a></li>
+                <li><a href="#">💰 Paie</a></li>
+                <li><a href="#">📅 Congés</a></li>
+                <li><a href="#">📊 Rapports</a></li>
+            </ul>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            <!-- HEADER -->
+            <div class="header">
+                <h1>Guide d'Utilisation des Styles CSS</h1>
+                <div class="user-info">
+                    <div class="user-avatar">AD</div>
+                    <span>Admin</span>
+                </div>
+            </div>
+
+            <!-- ============================================
+                 SECTION 1: STATISTIQUES
+                 ============================================ -->
+            <div class="content-section">
+                <h2 class="section-title">Cartes de Statistiques</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Employés</h3>
+                        <div class="number">145</div>
+                    </div>
+                    <div class="stat-card success">
+                        <h3>Succès</h3>
+                        <div class="number">120</div>
+                    </div>
+                    <div class="stat-card warning">
+                        <h3>Attention</h3>
+                        <div class="number">15</div>
+                    </div>
+                    <div class="stat-card danger">
+                        <h3>Critique</h3>
+                        <div class="number">10</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================
+                 SECTION 2: BOUTONS
+                 ============================================ -->
+            <div class="content-section">
+                <h2 class="section-title">Variantes de Boutons</h2>
+                <p>Les boutons utilisent les classes <code>.btn</code> avec modificateurs de couleur:</p>
+                
+                <div style="display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0;">
+                    <button class="btn btn-primary">Bouton Primary</button>
+                    <button class="btn btn-secondary">Bouton Secondary</button>
+                    <button class="btn btn-success">Bouton Success</button>
+                    <button class="btn btn-danger">Bouton Danger</button>
+                    <button class="btn btn-warning">Bouton Warning</button>
+                    <button class="btn btn-info">Bouton Info</button>
+                </div>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0;">
+                    <button class="btn btn-primary btn-small">Petit</button>
+                    <button class="btn btn-primary">Normal</button>
+                    <button class="btn btn-primary btn-large">Grand</button>
+                </div>
+            </div>
+
+            <!-- ============================================
+                 SECTION 3: BADGES ET STATUTS
+                 ============================================ -->
+            <div class="content-section">
+                <h2 class="section-title">Badges et Statuts</h2>
+                
+                <h4>Badges:</h4>
+                <div style="margin: 15px 0; display: flex; gap: 10px; flex-wrap: wrap;">
+                    <span class="badge badge-primary">Primary</span>
+                    <span class="badge badge-success">Success</span>
+                    <span class="badge badge-danger">Danger</span>
+                    <span class="badge badge-warning">Warning</span>
+                    <span class="badge badge-info">Info</span>
+                </div>
+
+                <h4 style="margin-top: 20px;">Statuts:</h4>
+                <div style="margin: 15px 0; display: flex; gap: 10px; flex-wrap: wrap;">
+                    <span class="status active">Actif</span>
+                    <span class="status inactive">Inactif</span>
+                    <span class="status pending">En Attente</span>
+                </div>
+            </div>
+
+            <!-- ============================================
+                 SECTION 4: ALERTES
+                 ============================================ -->
+            <div class="content-section">
+                <h2 class="section-title">Alertes</h2>
+                
+                <div class="alert alert-success">
+                    ✓ Ceci est une alerte de succès
+                </div>
+                
+                <div class="alert alert-danger">
+                    ✗ Ceci est une alerte d'erreur
+                </div>
+                
+                <div class="alert alert-warning">
+                    ⚠ Ceci est une alerte d'avertissement
+                </div>
+                
+                <div class="alert alert-info">
+                    ⓘ Ceci est une alerte d'information
+                </div>
+            </div>
+
+            <!-- ============================================
+                 SECTION 5: FORMULAIRES
+                 ============================================ -->
+            <div class="content-section">
+                <h2 class="section-title">Exemples de Formulaires</h2>
+                
+                <form>
+                    <div class="form-row two-col">
+                        <div class="form-group">
+                            <label for="firstname">Prénom</label>
+                            <input type="text" id="firstname" placeholder="Entrez le prénom">
+                        </div>
+                        <div class="form-group">
+                            <label for="lastname">Nom</label>
+                            <input type="text" id="lastname" placeholder="Entrez le nom">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="votre.email@exemple.com">
+                    </div>
+
+                    <div class="form-row three-col">
+                        <div class="form-group">
+                            <label for="dept">Département</label>
+                            <select id="dept">
+                                <option>Sélectionner...</option>
+                                <option>IT</option>
+                                <option>RH</option>
+                                <option>Finance</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="role">Rôle</label>
+                            <input type="text" id="role" placeholder="Poste">
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Date d'embauche</label>
+                            <input type="date" id="date">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bio">Biographie</label>
+                        <textarea id="bio" placeholder="Entrez une description"></textarea>
+                    </div>
+
+                    <div class="form-check">
+                        <input type="checkbox" id="terms">
+                        <label for="terms" style="margin-bottom: 0;">J'accepte les conditions</label>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Envoyer</button>
+                        <button type="reset" class="btn btn-secondary">Réinitialiser</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- ============================================
+                 SECTION 6: TABLEAU
+                 ============================================ -->
+            <div class="content-section">
+                <h2 class="section-title">Exemple de Tableau</h2>
+                
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Poste</th>
+                                <th>Département</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Jean Dupont</td>
+                                <td>Développeur</td>
+                                <td>IT</td>
+                                <td><span class="table-status active">Actif</span></td>
+                                <td class="table-actions">
+                                    <button class="btn btn-secondary btn-small">Voir</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Marie Martin</td>
+                                <td>Chef de Projet</td>
+                                <td>Projets</td>
+                                <td><span class="table-status active">Actif</span></td>
+                                <td class="table-actions">
+                                    <button class="btn btn-secondary btn-small">Voir</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Pierre Bernard</td>
+                                <td>Consultant</td>
+                                <td>RH</td>
+                                <td><span class="table-status pending">En Attente</span></td>
+                                <td class="table-actions">
+                                    <button class="btn btn-secondary btn-small">Voir</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ============================================
+                 SECTION 7: GRILLES ET FLEXBOX
+                 ============================================ -->
+            <div class="content-section">
+                <h2 class="section-title">Grilles et Layouts</h2>
+                
+                <h4>Grille responsive (2 colonnes):</h4>
+                <div class="grid grid-2" style="margin: 15px 0;">
+                    <div class="card">
+                        <h4>Colonne 1</h4>
+                        <p>Contenu qui s'adapte aux écrans</p>
+                    </div>
+                    <div class="card">
+                        <h4>Colonne 2</h4>
+                        <p>Responsive design automatique</p>
+                    </div>
+                    <div class="card">
+                        <h4>Colonne 3</h4>
+                        <p>1 colonne sur mobile</p>
+                    </div>
+                    <div class="card">
+                        <h4>Colonne 4</h4>
+                        <p>2 colonnes sur tablette/desktop</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================
+                 SECTION 8: UTILITAIRES
+                 ============================================ -->
+            <div class="content-section">
+                <h2 class="section-title">Classes Utilitaires</h2>
+                
+                <h4>Espacements:</h4>
+                <div style="background: #f5f5f5; padding: 15px; margin: 15px 0; border-radius: 5px;">
+                    <p class="m-lg">Marge grande</p>
+                    <p class="p-lg">Padding grand</p>
+                    <p class="mb-lg">Marge inférieure grande</p>
+                </div>
+
+                <h4>Texte:</h4>
+                <p class="text-center">Texte centré</p>
+                <p class="text-muted">Texte estompé (gris)</p>
+                <p class="text-primary">Texte couleur primaire</p>
+                <p class="text-success">Texte succès (vert)</p>
+                <p class="text-danger">Texte danger (rouge)</p>
+                <p class="text-uppercase">Texte en majuscules</p>
+
+                <h4>Flexbox:</h4>
+                <div class="flex-between" style="background: #f5f5f5; padding: 15px; margin: 15px 0; border-radius: 5px;">
+                    <span>Élément gauche</span>
+                    <span>Élément droit</span>
+                </div>
+            </div>
+
+            <!-- ============================================
+                 SECTION 9: THÈMES
+                 ============================================ -->
+            <div class="content-section">
+                <h2 class="section-title">Système de Thèmes</h2>
+                
+                <p>L'application supporte deux thèmes:</p>
+                <ul>
+                    <li><strong>Thème Clair (light.css)</strong> - Par défaut, professionnel</li>
+                    <li><strong>Thème Sombre (dark.css)</strong> - Réduction fatigue oculaire</li>
+                </ul>
+                
+                <p>Pour changer de thème, éditer le lien CSS dans le &lt;head&gt;:</p>
+                <pre>&lt;!-- Thème clair (défaut) --&gt;
+&lt;link rel="stylesheet" href="css/themes/light.css"&gt;
+
+&lt;!-- OU Thème sombre --&gt;
+&lt;link rel="stylesheet" href="css/themes/dark.css"&gt;</pre>
+
+                <p style="margin-top: 15px;">Ou utiliser JavaScript:</p>
+                <pre>function switchTheme(theme) {
+    const link = document.querySelector('link[href*="themes/"]');
+    link.href = `css/themes/${theme}.css`;
+}</pre>
+            </div>
+
+            <!-- ============================================
+                 SECTION 10: CARTES
+                 ============================================ -->
+            <div class="content-section">
+                <h2 class="section-title">Cartes (Cards)</h2>
+                
+                <div class="grid grid-3" style="margin: 15px 0;">
+                    <div class="card">
+                        <h4>Titre Card 1</h4>
+                        <p>Contenu de la première carte avec des informations pertinentes.</p>
+                        <button class="btn btn-primary btn-small">Lire plus</button>
+                    </div>
+                    <div class="card">
+                        <h4>Titre Card 2</h4>
+                        <p>Contenu de la deuxième carte avec des informations pertinentes.</p>
+                        <button class="btn btn-primary btn-small">Lire plus</button>
+                    </div>
+                    <div class="card">
+                        <h4>Titre Card 3</h4>
+                        <p>Contenu de la troisième carte avec des informations pertinentes.</p>
+                        <button class="btn btn-primary btn-small">Lire plus</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================
+                 SECTION 11: PERSONNALISATION
+                 ============================================ -->
+            <div class="content-section">
+                <h2 class="section-title">Personnalisation avec Variables CSS</h2>
+                
+                <p>Vous pouvez personnaliser facilement les couleurs en éditant <code>style.css</code>:</p>
+                
+                <pre>:root {
+    --primary-color: #667eea;      /* Couleur principale */
+    --secondary-color: #764ba2;    /* Couleur secondaire */
+    --success: #27ae60;            /* Couleur succès */
+    --danger: #e74c3c;             /* Couleur danger */
+    --warning: #f39c12;            /* Couleur warning */
+    --spacing-lg: 20px;            /* Espacement */
+}</pre>
+
+                <p>Ensuite utiliser dans vos styles personnalisés:</p>
+                <pre>.mon-element {
+    color: var(--primary-color);
+    padding: var(--spacing-lg);
+    background: linear-gradient(
+        135deg, 
+        var(--primary-color) 0%, 
+        var(--secondary-color) 100%
+    );
+}</pre>
+            </div>
+
+            <!-- ============================================
+                 SECTION 12: IMPRESSION
+                 ============================================ -->
+            <div class="content-section">
+                <h2 class="section-title">Styles d'Impression</h2>
+                
+                <p>Le fichier <code>print.css</code> s'active automatiquement à l'impression.</p>
+                
+                <h4>Classes spéciales:</h4>
+                <ul>
+                    <li><code>.no-print</code> - Éléments masqués à l'impression</li>
+                    <li><code>.print-visible</code> - Visibles seulement à l'impression</li>
+                    <li><code>.print-break</code> - Saut de page avant</li>
+                    <li><code>.print-no-break</code> - Pas de saut de page</li>
+                    <li><code>.print-width-full</code> - Largeur 100%</li>
+                </ul>
+
+                <div class="no-print" style="padding: 10px; background: #fffacd; border-radius: 5px;">
+                    Cette boîte n'apparaît pas à l'impression
+                </div>
+            </div>
+
+            <!-- Bouton test impression -->
+            <div class="content-section">
+                <button class="btn btn-secondary" onclick="window.print()">🖨️ Tester l'impression</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Fonction pour changer de thème
+        function switchTheme(themeName) {
+            const link = document.querySelector('link[href*="themes/"]');
+            if (link) {
+                link.href = `css/themes/${themeName}.css`;
+                localStorage.setItem('theme', themeName);
+            }
+        }
+
+        // Charger le thème sauvegardé
+        window.addEventListener('load', function() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            switchTheme(savedTheme);
+        });
+    </script>
+</body>
+</html>

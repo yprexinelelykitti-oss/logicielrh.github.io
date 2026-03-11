@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide d'Intégration Rapide - Gestion RH</title>
+    
+    <!-- CSS Application -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/tables.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/print.css">
+    <link rel="stylesheet" href="css/themes/light.css">
+    
+    <style>
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: 12px;
+            margin: 30px 0;
+        }
+        
+        .hero h1 {
+            font-size: 2.5em;
+            margin: 0 0 15px 0;
+        }
+        
+        .hero p {
+            font-size: 1.2em;
+            margin: 0;
+            opacity: 0.95;
+        }
+        
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .quick-links a {
+            display: block;
+            padding: 15px;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .quick-links a:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--box-shadow-lg);
+        }
+        
+        .step-card {
+            background: white;
+            border-left: 4px solid var(--primary-color);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: var(--box-shadow-sm);
+        }
+        
+        .step-card h4 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+        
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        pre {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        
+        .tip {
+            background: #e8f5e9;
+            border-left: 4px solid #27ae60;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #f39c12;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        th {
+            background: var(--primary-color);
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Menu</h2>
+        <ul class="nav-menu">
+            <li><a href="dashboard.html">📊 Dashboard</a></li>
+            <li><a href="employees.html">👥 Employés</a></li>
+            <li><a href="contracts.html">📋 Contrats</a></li>
+            <li><a href="payroll.html">💰 Paie</a></li>
+            <li><a href="leave_requests.html">📅 Congés</a></li>
+            <li><a href="reports.html">📊 Rapports</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>Guide d'Intégration Rapide</h1>
+            <div class="header-actions">
+                <button data-theme-toggle="light" class="btn btn-secondary">☀️ Clair</button>
+                <button data-theme-toggle="dark" class="btn btn-secondary">🌙 Sombre</button>
+            </div>
+        </div>
+
+        <div class="hero">
+            <h1>🚀 Prêt à Démarrer?</h1>
+            <p>Découvrez comment intégrer l'application RH dans votre projet</p>
+        </div>
+
+        <!-- ========================================
+             LIENS RAPIDES
+             ======================================== -->
+        <div class="content-section">
+            <h2 class="section-title">📚 Liens Rapides</h2>
+            
+            <div class="quick-links">
+                <a href="css-template-guide.html" target="_blank">🎨 Guide CSS Complet</a>
+                <a href="DOCUMENTATION_CSS_THEMES.md" target="_blank">📖 Documentation</a>
+                <a href="dashboard.html">📊 Dashboard</a>
+                <a href="login.html">🔐 Login</a>
+            </div>
+        </div>
+
+        <!-- ========================================
+             ÉTAPE 1: STRUCTURE FICHIERS
+             ======================================== -->
+        <div class="content-section">
+            <h2 class="section-title">Étape 1️⃣ - Structure des Fichiers</h2>
+            
+            <p>Vérifiez que tous les fichiers sont présents:</p>
+            
+            <pre>📁 application web rh/
+├── 📄 login.html
+├── 📄 dashboard.html
+├── 📄 employees.html
+├── 📄 employee_detail.html
+├── 📄 contracts.html
+├── 📄 payroll.html
+├── 📄 leave_requests.html
+├── 📄 reports.html
+│
+├── 📁 css/
+│   ├── style.css
+│   ├── dashboard.css
+│   ├── forms.css
+│   ├── tables.css
+│   ├── responsive.css
+│   ├── print.css
+│   └── 📁 themes/
+│       ├── light.css
+│       └── dark.css
+│
+├── 📁 js/
+│   └── app.js
+│
+├── 📄 README.md
+└── 📄 DOCUMENTATION_CSS_THEMES.md</pre>
+
+            <div class="tip">
+                ✅ <strong>Bon à savoir:</strong> Tous les fichiers sont relatifs au répertoire racine. 
+                Assurez-vous que la structure de dossiers est correcte.
+            </div>
+        </div>
+
+        <!-- ========================================
+             ÉTAPE 2: INTÉGRATION CSS
+             ======================================== -->
+        <div class="content-section">
+            <h2 class="section-title">Étape 2️⃣ - Intégration CSS</h2>
+            
+            <p>Copier-coller ces lignes dans le <code>&lt;head&gt;</code> de vos pages HTML:</p>
+            
+            <pre>&lt;!-- Ordre IMPORTANT --&gt;
+&lt;link rel="stylesheet" href="css/style.css"&gt;
+&lt;link rel="stylesheet" href="css/dashboard.css"&gt;
+&lt;link rel="stylesheet" href="css/forms.css"&gt;
+&lt;link rel="stylesheet" href="css/tables.css"&gt;
+&lt;link rel="stylesheet" href="css/responsive.css"&gt;
+&lt;link rel="stylesheet" href="css/print.css"&gt;
+&lt;link rel="stylesheet" href="css/themes/light.css"&gt;</pre>
+
+            <div class="warning">
+                ⚠️ <strong>Important:</strong> L'ordre des fichiers CSS est critique! 
+                Le thème doit être chargé EN DERNIER pour avoir la priorité.
+            </div>
+        </div>
+
+        <!-- ========================================
+             ÉTAPE 3: INTÉGRATION JS
+             ======================================== -->
+        <div class="content-section">
+            <h2 class="section-title">Étape 3️⃣ - Intégration JavaScript</h2>
+            
+            <p>Ajouter avant la fermeture du <code>&lt;/body&gt;</code>:</p>
+            
+            <pre>&lt;script src="js/app.js"&gt;&lt;/script&gt;</pre>
+
+            <p>Ce script active automatiquement:</p>
+            <ul>
+                <li>✅ Gestion du changement de thème</li>
+                <li>✅ Validation des formulaires</li>
+                <li>✅ Navigation responsive</li>
+                <li>✅ Notifications toast</li>
+            </ul>
+        </div>
+
+        <!-- ========================================
+             ÉTAPE 4: CLASSES CSS
+             ======================================== -->
+        <div class="content-section">
+            <h2 class="section-title">Étape 4️⃣ - Utiliser les Classes CSS</h2>
+            
+            <h4>Boutons</h4>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin: 15px 0;">
+                <button class="btn btn-primary">btn btn-primary</button>
+                <button class="btn btn-secondary">btn btn-secondary</button>
+                <button class="btn btn-success">btn btn-success</button>
+                <button class="btn btn-danger">btn btn-danger</button>
+            </div>
+            
+            <pre>&lt;button class="btn btn-primary"&gt;Bouton&lt;/button&gt;</pre>
+
+            <h4>Cartes</h4>
+            <div class="card" style="margin: 15px 0;">
+                <h4>Titre de la Carte</h4>
+                <p>Contenu de la carte avec description</p>
+            </div>
+            
+            <pre>&lt;div class="card"&gt;
+    &lt;h4&gt;Titre&lt;/h4&gt;
+    &lt;p&gt;Contenu&lt;/p&gt;
+&lt;/div&gt;</pre>
+
+            <h4>Grille (Grid)</h4>
+            <div class="grid grid-2" style="margin: 15px 0;">
+                <div style="background: #f5f5f5; padding: 20px; border-radius: 8px;">Colonne 1</div>
+                <div style="background: #f5f5f5; padding: 20px; border-radius: 8px;">Colonne 2</div>
+            </div>
+            
+            <pre>&lt;div class="grid grid-2"&gt;
+    &lt;div&gt;Colonne 1&lt;/div&gt;
+    &lt;div&gt;Colonne 2&lt;/div&gt;
+&lt;/div&gt;</pre>
+
+            <h4>Alertes</h4>
+            <div class="alert alert-success" style="margin: 15px 0;">✓ Message de succès</div>
+            <div class="alert alert-danger" style="margin: 15px 0;">✗ Message d'erreur</div>
+            
+            <pre>&lt;div class="alert alert-success"&gt;Succès!&lt;/div&gt;
+&lt;div class="alert alert-danger"&gt;Erreur!&lt;/div&gt;</pre>
+        </div>
+
+        <!-- ========================================
+             ÉTAPE 5: CHANGEMENT DE THÈME
+             ======================================== -->
+        <div class="content-section">
+            <h2 class="section-title">Étape 5️⃣ - Changement de Thème</h2>
+            
+            <h4>Méthode 1: Boutons HTML</h4>
+            <pre>&lt;button data-theme-toggle="light"&gt;☀️ Clair&lt;/button&gt;
+&lt;button data-theme-toggle="dark"&gt;🌙 Sombre&lt;/button&gt;
+&lt;button data-theme-toggle-auto&gt;🌙 Toggle&lt;/button&gt;</pre>
+
+            <p>Les boutons ci-dessous sont fonctionnels 👇</p>
+            <div style="display: flex; gap: 10px; margin: 15px 0;">
+                <button data-theme-toggle="light" class="btn btn-secondary">☀️ Clair</button>
+                <button data-theme-toggle="dark" class="btn btn-secondary">🌙 Sombre</button>
+                <button data-theme-toggle-auto class="btn btn-secondary">🌙 Toggle</button>
+            </div>
+
+            <h4>Méthode 2: JavaScript</h4>
+            <pre>// Changer de thème
+switchTheme('dark');
+switchTheme('light');
+
+// Basculer
+toggleTheme();
+
+// Obtenir le thème actuel
+console.log(getCurrentTheme());</pre>
+
+            <h4>Méthode 3: HTML (Manuel)</h4>
+            <pre>&lt;!-- Thème clair --&gt;
+&lt;link rel="stylesheet" href="css/themes/light.css"&gt;
+
+&lt;!-- OU Thème sombre --&gt;
+&lt;link rel="stylesheet" href="css/themes/dark.css"&gt;</pre>
+        </div>
+
+        <!-- ========================================
+             FORMULAIRES
+             ======================================== -->
+        <div class="content-section">
+            <h2 class="section-title">📋 Exemple de Formulaire</h2>
+            
+            <form>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="email@exemple.com" required>
+                </div>
+
+                <div class="form-row two-col">
+                    <div class="form-group">
+                        <label for="firstname">Prénom</label>
+                        <input type="text" id="firstname" placeholder="Prénom">
+                    </div>
+                    <div class="form-group">
+                        <label for="lastname">Nom</label>
+                        <input type="text" id="lastname" placeholder="Nom">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="dept">Département</label>
+                    <select id="dept">
+                        <option>Sélectionner...</option>
+                        <option>IT</option>
+                        <option>RH</option>
+                        <option>Finance</option>
+                    </select>
+                </div>
+
+                <div class="form-check">
+                    <input type="checkbox" id="agree">
+                    <label for="agree">J'accepte les conditions</label>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Envoyer</button>
+                    <button type="reset" class="btn btn-secondary">Réinitialiser</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- ========================================
+             EXEMPLE TABLEAU
+             ======================================== -->
+        <div class="content-section">
+            <h2 class="section-title">📊 Exemple de Tableau</h2>
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Poste</th>
+                            <th>Département</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Jean Dupont</td>
+                            <td>Développeur</td>
+                            <td>IT</td>
+                            <td><span class="status active">Actif</span></td>
+                        </tr>
+                        <tr>
+                            <td>Marie Martin</td>
+                            <td>Chef de Projet</td>
+                            <td>Projets</td>
+                            <td><span class="status active">Actif</span></td>
+                        </tr>
+                        <tr>
+                            <td>Pierre Bernard</td>
+                            <td>Consultant</td>
+                            <td>RH</td>
+                            <td><span class="status pending">En Attente</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ========================================
+             IMPRESSION
+             ======================================== -->
+        <div class="content-section">
+            <h2 class="section-title">🖨️ Impression et Export</h2>
+            
+            <div class="tip">
+                ✅ L'application supporte l'impression A4 optimisée pour les fiches de paie.
+            </div>
+
+            <h4>Classes pour l'Impression:</h4>
+            <table>
+                <tr>
+                    <th>Classe</th>
+                    <th>Utilité</th>
+                    <th>Exemple</th>
+                </tr>
+                <tr>
+                    <td><code>.no-print</code></td>
+                    <td>Masquer à l'impression</td>
+                    <td>&lt;div class="no-print"&gt;Navigation&lt;/div&gt;</td>
+                </tr>
+                <tr>
+                    <td><code>.print-visible</code></td>
+                    <td>Visible seulement à l'impression</td>
+                    <td>&lt;div class="print-visible"&gt;Entête&lt;/div&gt;</td>
+                </tr>
+                <tr>
+                    <td><code>.print-break</code></td>
+                    <td>Saut de page avant</td>
+                    <td>&lt;div class="print-break"&gt;&lt;/div&gt;</td>
+                </tr>
+                <tr>
+                    <td><code>.print-no-break</code></td>
+                    <td>Pas de coupure</td>
+                    <td>&lt;table class="print-no-break"&gt;</td>
+                </tr>
+            </table>
+
+            <p style="margin-top: 20px;">
+                <strong>Tester l'impression:</strong> Appuyer sur <code>Ctrl+P</code> (ou <code>Cmd+P</code>) 
+                et vérifier l'aperçu.
+            </p>
+            
+            <button class="btn btn-secondary no-print" onclick="window.print()">
+                🖨️ Test d'Impression
+            </button>
+        </div>
+
+        <!-- ========================================
+             PERSONNALISATION
+             ======================================== -->
+        <div class="content-section">
+            <h2 class="section-title">🎨 Personnalisation</h2>
+            
+            <h4>Modifier les Couleurs Principales</h4>
+            <p>Éditez <code>css/style.css</code> (lignes 1-50):</p>
+            
+            <pre>:root {
+    --primary-color: #667eea;      /* Changez la couleur ici */
+    --secondary-color: #764ba2;
+    --success: #27ae60;
+    --danger: #e74c3c;
+    --warning: #f39c12;
+    /* ... */
+}</pre>
+
+            <h4>Créer un Thème Personnalisé</h4>
+            <ol>
+                <li>Créer <code>css/themes/custom.css</code></li>
+                <li>Ajouter les variables CSS personnalisées</li>
+                <li>Inclure dans le HTML: <code>&lt;link rel="stylesheet" href="css/themes/custom.css"&gt;</code></li>
+            </ol>
+
+            <h4>Ajouter des Styles Personnalisés</h4>
+            <ol>
+                <li>Créer <code>css/custom.css</code></li>
+                <li>Ajouter vos styles CSS</li>
+                <li>Inclure en DERNIER: <code>&lt;link rel="stylesheet" href="css/custom.css"&gt;</code></li>
+            </ol>
+        </div>
+
+        <!-- ========================================
+             VARIABLES CSS DISPONIBLES
+             ======================================== -->
+        <div class="content-section">
+            <h2 class="section-title">🔧 Variables CSS Disponibles</h2>
+            
+            <h4>Couleurs</h4>
+            <pre>--primary-color: #667eea;
+--secondary-color: #764ba2;
+--success: #27ae60;
+--danger: #e74c3c;
+--warning: #f39c12;
+--info: #3498db;
+--text-dark: #2c3e50;
+--text-muted: #95a5a6;
+--border-color: #ecf0f1;
+--body-bg: #f5f5f5;</pre>
+
+            <h4>Espacements</h4>
+            <pre>--spacing-xs: 4px;
+--spacing-sm: 8px;
+--spacing-md: 12px;
+--spacing-lg: 20px;
+--spacing-xl: 30px;
+--spacing-xxl: 40px;</pre>
+
+            <h4>Utilisation</h4>
+            <pre>.mon-element {
+    color: var(--primary-color);
+    padding: var(--spacing-lg);
+    background: var(--body-bg);
+}</pre>
+        </div>
+
+        <!-- ========================================
+             PROCHAINES ÉTAPES
+             ======================================== -->
+        <div class="content-section">
+            <h2 class="section-title">📈 Prochaines Étapes</h2>
+            
+            <div class="step-card">
+                <h4>1. Développer le Backend</h4>
+                <p>Créer une API REST pour gérer les données (Node.js, Python, PHP, etc.)</p>
+            </div>
+
+            <div class="step-card">
+                <h4>2. Intégrer l'Authentification</h4>
+                <p>Implémenter login.html avec JWT ou Session</p>
+            </div>
+
+            <div class="step-card">
+                <h4>3. Connecter la Base de Données</h4>
+                <p>MySQL, PostgreSQL, MongoDB pour persister les données</p>
+            </div>
+
+            <div class="step-card">
+                <h4>4. Ajouter des Features Avancées</h4>
+                <p>Export PDF, graphiques, notifications temps réel, etc.</p>
+            </div>
+
+            <div class="step-card">
+                <h4>5. Tester et Optimiser</h4>
+                <p>Tests unitaires, E2E, performance, SEO</p>
+            </div>
+
+            <div class="step-card">
+                <h4>6. Déployer en Production</h4>
+                <p>Heroku, Vercel, AWS, DigitalOcean, etc.</p>
+            </div>
+        </div>
+
+        <!-- ========================================
+             CHECKLIST
+             ======================================== -->
+        <div class="content-section">
+            <h2 class="section-title">✅ Checklist de Déploiement</h2>
+            
+            <form>
+                <div class="form-check">
+                    <input type="checkbox" id="check1">
+                    <label for="check1">Tous les fichiers CSS présents</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" id="check2">
+                    <label for="check2">Thèmes présents dans /css/themes</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" id="check3">
+                    <label for="check3">Ordre CSS correct dans le HTML</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" id="check4">
+                    <label for="check4">app.js inclus dans le HTML</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" id="check5">
+                    <label for="check5">Test sur desktop (1920px)</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" id="check6">
+                    <label for="check6">Test sur tablette (768px)</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" id="check7">
+                    <label for="check7">Test sur mobile (375px)</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" id="check8">
+                    <label for="check8">Test impression (Ctrl+P)</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" id="check9">
+                    <label for="check9">Test thème sombre</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" id="check10">
+                    <label for="check10">Validation HTML5</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" id="check11">
+                    <label for="check11">Pas d'erreurs console</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" id="check12">
+                    <label for="check12">Performance Lighthouse > 90</label>
+                </div>
+            </form>
+        </div>
+
+        <!-- ========================================
+             SUPPORT
+             ======================================== -->
+        <div class="content-section">
+            <h2 class="section-title">📞 Support et Ressources</h2>
+            
+            <h4>Documentation Interne</h4>
+            <ul>
+                <li><a href="README.md">📄 README.md</a> - Vue d'ensemble complète</li>
+                <li><a href="DOCUMENTATION_CSS_THEMES.md">📖 DOCUMENTATION_CSS_THEMES.md</a> - Guide CSS détaillé</li>
+                <li><a href="css-template-guide.html">🎨 css-template-guide.html</a> - Exemples visuels</li>
+            </ul>
+
+            <h4>Ressources Externes</h4>
+            <ul>
+                <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/--*" target="_blank">CSS Custom Properties (MDN)</a></li>
+                <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Grid_Layout" target="_blank">CSS Grid Layout (MDN)</a></li>
+                <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout" target="_blank">Flexbox (MDN)</a></li>
+                <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries" target="_blank">Media Queries (MDN)</a></li>
+            </ul>
+
+            <h4>Dépannage</h4>
+            <p><strong>Les couleurs ne changent pas?</strong><br>
+            Vérifiez que le thème CSS est chargé en dernier dans l'ordre des fichiers.</p>
+            
+            <p><strong>Mise en page cassée sur mobile?</strong><br>
+            Vérifiez la balise meta viewport: <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code></p>
+            
+            <p><strong>JavaScript ne fonctionne pas?</strong><br>
+            Vérifiez que app.js est bien inclus avant la fermeture du &lt;/body&gt;</p>
+        </div>
+
+        <!-- ========================================
+             PIED DE PAGE
+             ======================================== -->
+        <div class="content-section" style="text-align: center; padding: 40px 20px; border-top: 1px solid var(--border-color); margin-top: 40px;">
+            <h3>Prêt à Démarrer? 🚀</h3>
+            <p>Consultez le <a href="dashboard.html">tableau de bord</a> pour voir l'application en action</p>
+            <p style="font-size: 0.9em; color: var(--text-muted);">
+                Application Web Gestion RH - Version 1.0 - 2024
+            </p>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

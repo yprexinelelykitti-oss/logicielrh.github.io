@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion de Logiciel - Dashboard</title>
+    
+    <!-- CSS Imports -->
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar h1 {
+            font-size: 24px;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar nav ul {
+            list-style: none;
+        }
+
+        .sidebar nav li {
+            margin: 8px 0;
+        }
+
+        .sidebar nav a {
+            color: #bbb;
+            text-decoration: none;
+            padding: 12px 15px;
+            display: block;
+            border-radius: 5px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar nav a:hover,
+        .sidebar nav a.active {
+            background: #667eea;
+            color: white;
+            border-left-color: #fff;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            flex: 1;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header h2 {
+            font-size: 28px;
+            color: #2c3e50;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .card-title {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .card-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .card-subtitle {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .card.alert {
+            border-left: 4px solid #e74c3c;
+        }
+
+        .card.success {
+            border-left: 4px solid #27ae60;
+        }
+
+        .card.warning {
+            border-left: 4px solid #f39c12;
+        }
+
+        .card.info {
+            border-left: 4px solid #3498db;
+        }
+
+        /* Tables */
+        .table-container {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table thead {
+            background: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #495057;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .table td {
+            padding: 15px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-badge.active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-badge.inactive {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-badge.expired {
+            background: #f5c6cb;
+            color: #721c24;
+        }
+
+        .status-badge.trial {
+            background: #cfe2ff;
+            color: #084298;
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .modal-header h3 {
+            font-size: 20px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* Search Bar */
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+        }
+
+        .search-bar select {
+            padding: 10px;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            background: white;
+        }
+
+        /* Loading Spinner */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        /* Charts placeholder */
+        .chart-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .chart-container canvas {
+            max-width: 100%;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 15px;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .container {
+                flex-direction: column;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .table {
+                font-size: 13px;
+            }
+
+            .table th,
+            .table td {
+                padding: 10px;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h1>📦 Gestion Logiciel</h1>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-section="dashboard">📊 Tableau de Bord</a></li>
+                    <li><a href="#" class="nav-link" data-section="softwares">💾 Logiciels</a></li>
+                    <li><a href="#" class="nav-link" data-section="licenses">🔐 Licences</a></li>
+                    <li><a href="#" class="nav-link" data-section="installations">🖥️ Installations</a></li>
+                    <li><a href="#" class="nav-link" data-section="vendors">🏢 Éditeurs</a></li>
+                    <li><a href="#" class="nav-link" data-section="reports">📈 Rapports</a></li>
+                    <li><a href="#" class="nav-link" data-section="settings">⚙️ Paramètres</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <h2 id="page-title">Tableau de Bord</h2>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="refresh-btn">🔄 Actualiser</button>
+                    <button class="btn btn-primary" id="add-btn">➕ Ajouter</button>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="dashboard-grid" id="stats-grid">
+                    <div class="card">
+                        <div class="card-title">Total Logiciels</div>
+                        <div class="card-value" id="total-software">0</div>
+                        <div class="card-subtitle">Logiciels gérés</div>
+                    </div>
+                    <div class="card success">
+                        <div class="card-title">Logiciels Actifs</div>
+                        <div class="card-value" id="active-software">0</div>
+                        <div class="card-subtitle">En utilisation</div>
+                    </div>
+                    <div class="card warning">
+                        <div class="card-title">Licences Utilisées</div>
+                        <div class="card-value" id="licenses-used">0</div>
+                        <div class="card-subtitle"><span id="license-util">0%</span> d'utilisation</div>
+                    </div>
+                    <div class="card alert">
+                        <div class="card-title">Licences Expirées</div>
+                        <div class="card-value" id="expired-licenses">0</div>
+                        <div class="card-subtitle">À renouveler</div>
+                    </div>
+                    <div class="card info">
+                        <div class="card-title">Coût Total</div>
+                        <div class="card-value" id="total-cost">€0</div>
+                        <div class="card-subtitle">Investissement</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <p>Graphiques à venir - Intégration Chart.js</p>
+                </div>
+            </section>
+
+            <!-- Softwares Section -->
+            <section id="softwares" class="section">
+                <div class="search-bar">
+                    <input type="text" id="search-software" placeholder="Rechercher un logiciel...">
+                    <select id="filter-status">
+                        <option value="">Tous les statuts</option>
+                        <option value="active">Actif</option>
+                        <option value="inactive">Inactif</option>
+                        <option value="deprecated">Obsolète</option>
+                        <option value="license_expired">Licence expirée</option>
+                    </select>
+                    <select id="filter-category">
+                        <option value="">Toutes les catégories</option>
+                        <option value="office">Bureautique</option>
+                        <option value="development">Développement</option>
+                        <option value="design">Design</option>
+                        <option value="security">Sécurité</option>
+                        <option value="communication">Communication</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table class="table" id="softwares-table">
+                        <thead>
+                            <tr>
+                                <th>Logiciel</th>
+                                <th>Version</th>
+                                <th>Éditeur</th>
+                                <th>Catégorie</th>
+                                <th>Licences</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="softwares-list">
+                            <tr>
+                                <td colspan="7" style="text-align: center; padding: 20px;">
+                                    <div class="loader"></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Licenses Section -->
+            <section id="licenses" class="section">
+                <div class="search-bar">
+                    <input type="text" id="search-license" placeholder="Rechercher une licence...">
+                    <select id="filter-license-status">
+                        <option value="">Tous les statuts</option>
+                        <option value="available">Disponible</option>
+                        <option value="assigned">Assignée</option>
+                        <option value="expired">Expirée</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table class="table" id="licenses-table">
+                        <thead>
+                            <tr>
+                                <th>Logiciel</th>
+                                <th>Clé Licence</th>
+                                <th>Assignée à</th>
+                                <th>Expiration</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="licenses-list">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 20px;">
+                                    <div class="loader"></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Installations Section -->
+            <section id="installations" class="section">
+                <div class="search-bar">
+                    <input type="text" id="search-installation" placeholder="Rechercher une installation...">
+                    <select id="filter-department">
+                        <option value="">Tous les départements</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table class="table" id="installations-table">
+                        <thead>
+                            <tr>
+                                <th>Logiciel</th>
+                                <th>Ordinateur</th>
+                                <th>Utilisateur</th>
+                                <th>Département</th>
+                                <th>Date d'installation</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="installations-list">
+                            <tr>
+                                <td colspan="7" style="text-align: center; padding: 20px;">
+                                    <div class="loader"></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Vendors Section -->
+            <section id="vendors" class="section">
+                <div class="table-container">
+                    <table class="table" id="vendors-table">
+                        <thead>
+                            <tr>
+                                <th>Éditeur</th>
+                                <th>Email</th>
+                                <th>Téléphone</th>
+                                <th>Site Web</th>
+                                <th>Logiciels</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vendors-list">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 20px;">
+                                    <div class="loader"></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports" class="section">
+                <div style="background: white; padding: 20px; border-radius: 8px;">
+                    <h3>Rapports et Analyse</h3>
+                    <p>Fonctionnalité en développement - Rapports détaillés sur l'utilisation des logiciels</p>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="section">
+                <div style="background: white; padding: 20px; border-radius: 8px;">
+                    <h3>Paramètres</h3>
+                    <p>Configuration de l'application - Préférences utilisateur</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Adding/Editing -->
+    <div id="software-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Ajouter un Logiciel</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="software-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nom du logiciel</label>
+                        <input type="text" id="form-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Version</label>
+                        <input type="text" id="form-version" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="form-description" rows="3"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Catégorie</label>
+                        <select id="form-category">
+                            <option value="office">Bureautique</option>
+                            <option value="development">Développement</option>
+                            <option value="design">Design</option>
+                            <option value="security">Sécurité</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Type de Licence</label>
+                        <select id="form-license-type">
+                            <option value="perpetual">Perpétuelle</option>
+                            <option value="subscription">Abonnement</option>
+                            <option value="trial">Trial</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Enregistrer</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()" style="width: 100%;">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="js/app-management.js"></script>
+</body>
+</html>

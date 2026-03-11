@@ -1,0 +1,280 @@
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                                                                           ║
+║         🎉 APPLICATION GESTION DE LOGICIEL - GUIDE DÉMARRAGE RAPIDE       ║
+║                                                                           ║
+║                 Django + Node.js + Socket.io                             ║
+║                                                                           ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════════════════════
+📋 PRÉ-REQUIS
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ Python 3.14.3 (Déjà installé)
+✓ Node.js 18+ (À vérifier)
+✓ Environnement virtuel Django (Déjà créé)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+🚀 DÉMARRAGE RAPIDE (4 ÉTAPES)
+═══════════════════════════════════════════════════════════════════════════════
+
+ÉTAPE 1: INSTALLER NODE.JS (si nécessaire)
+──────────────────────────────────────────────────
+
+Windows:
+  → Télécharger depuis: https://nodejs.org/
+  → Choisir version LTS
+  → Installer avec les paramètres par défaut
+
+Vérifier l'installation:
+  node --version
+  npm --version
+
+
+ÉTAPE 2: INSTALLER LES DÉPENDANCES NODE.JS
+──────────────────────────────────────────────────
+
+Terminal 1 (ou CMD):
+  cd "C:\Users\PC\Desktop\application web rh"
+  npm install
+
+Cela installera ~150 packages (prend quelques minutes)
+
+
+ÉTAPE 3: DÉMARRER DJANGO
+──────────────────────────────────────────────────
+
+Terminal 2 (PowerShell):
+  cd "C:\Users\PC\Desktop\application web rh"
+  .\RUN_DJANGO.bat
+
+Vous verrez:
+  ✓ Migrations appliquées
+  ✓ Serveur démarré sur http://127.0.0.1:8000
+
+Laissez ce terminal ouvert!
+
+
+ÉTAPE 4: DÉMARRER NODE.JS
+──────────────────────────────────────────────────
+
+Terminal 1 (où vous avez fait npm install):
+  npm start
+
+Vous verrez:
+  ✓ 🚀 Serveur Node.js/Express démarré sur le port 3000
+  ✓ 📡 Django API: http://127.0.0.1:8000/api
+
+Laissez ce terminal ouvert!
+
+
+═══════════════════════════════════════════════════════════════════════════════
+🌐 ACCÉDER À L'APPLICATION
+═══════════════════════════════════════════════════════════════════════════════
+
+Ouvrez votre navigateur et allez à:
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  🔗 http://127.0.0.1:3000/software-management.html                        │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+OU
+
+│  Admin Django:  http://127.0.0.1:8000/admin                                │
+│  (Identifiants: admin / motdepasse)                                        │
+
+
+═══════════════════════════════════════════════════════════════════════════════
+🎯 CE QUE VOUS POUVEZ FAIRE
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ Consulter le tableau de bord
+✓ Ajouter/Modifier/Supprimer des logiciels
+✓ Gérer les licences
+✓ Suivre les installations
+✓ Voir les éditeurs
+✓ Voir les statistiques en temps réel
+✓ Accéder à l'admin Django pour plus de contrôle
+
+
+═══════════════════════════════════════════════════════════════════════════════
+🔍 VÉRIFICATION
+═══════════════════════════════════════════════════════════════════════════════
+
+Avant de démarrer, vérifiez que:
+
+1. Python:
+   python --version
+   → Doit afficher Python 3.14.3
+
+2. Virtual Environment:
+   .\venv\Scripts\Activate.ps1
+   → Le prompt doit afficher (venv)
+
+3. Django:
+   python manage.py check
+   → Doit afficher: "System check identified no issues (0 silenced)"
+
+4. Node.js:
+   node --version
+   npm --version
+   → Doit afficher les versions
+
+
+═══════════════════════════════════════════════════════════════════════════════
+🔧 DÉPANNAGE
+═══════════════════════════════════════════════════════════════════════════════
+
+PROBLÈME: "npm: command not found"
+├─ Solution: Node.js n'est pas installé
+└─ Action: Télécharger depuis https://nodejs.org/
+
+PROBLÈME: Port 3000 déjà utilisé
+├─ Solution: Un autre processus utilise le port
+└─ Action: Nettoyer le port ou changer dans backend/.env
+
+PROBLÈME: "Cannot connect to Django API"
+├─ Solution: Django n'est pas démarré ou URL incorrecte
+└─ Action: Vérifier Django tourne sur 8000, vérifier backend/.env
+
+PROBLÈME: Erreurs de migration
+├─ Solution: Base de données corrompue
+└─ Action: Supprimer db.sqlite3 et relancer migrations
+
+PROBLÈME: WebSocket ne fonctionne pas
+├─ Solution: Socket.io non chargé correctement
+└─ Action: Vérifier la console du navigateur pour erreurs
+
+
+═══════════════════════════════════════════════════════════════════════════════
+📁 FICHIERS IMPORTANTS
+═══════════════════════════════════════════════════════════════════════════════
+
+Backend Django:
+├─ rh_config/settings.py        Configuration Django
+├─ software/models.py            Modèles de données
+├─ software/views.py             API REST
+├─ software/urls.py              Routes API
+└─ software/admin.py             Admin Django
+
+Frontend:
+├─ software-management.html       Interface web
+└─ js/app-management.js          Code JavaScript
+
+Node.js:
+├─ backend/server.js             Serveur Express
+├─ backend/.env                  Configuration
+└─ package.json                  Dépendances
+
+Données:
+├─ db.sqlite3                    Base de données
+├─ requirements.txt              Dépendances Python
+└─ .env                          Configuration Django
+
+
+═══════════════════════════════════════════════════════════════════════════════
+📊 ARCHITECTURE
+═══════════════════════════════════════════════════════════════════════════════
+
+┌──────────────────────┐
+│  Frontend (Browser)  │
+│  Port 3000           │
+│                      │
+│  software-mgmt.html  │
+│  + Socket.io         │
+└──────────┬───────────┘
+           │
+           │ HTTP + WebSocket
+           │
+┌──────────▼───────────┐
+│ Node.js/Express      │
+│ Port 3000            │
+│                      │
+│ Proxy to Django      │
+└──────────┬───────────┘
+           │
+           │ REST API
+           │
+┌──────────▼───────────┐
+│ Django Backend       │
+│ Port 8000            │
+│                      │
+│ API REST + Admin     │
+│ SQLite DB            │
+└──────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+🎓 PREMIERS TESTS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Ouvrir http://127.0.0.1:3000/software-management.html
+
+2. Vérifier le tableau de bord se charge
+   → Vous devriez voir les statistiques
+
+3. Aller dans la section "Logiciels"
+   → Un loader doit apparaître, puis la liste (vide au départ)
+
+4. Cliquer sur "➕ Ajouter"
+   → Un formulaire doit s'ouvrir
+
+5. Remplir le formulaire et soumettre
+   → Le logiciel doit s'ajouter
+
+6. Aller dans Admin Django (http://127.0.0.1:8000/admin)
+   → Vous devez voir le logiciel créé
+
+
+═══════════════════════════════════════════════════════════════════════════════
+📈 PROCHAINES ÉTAPES
+═══════════════════════════════════════════════════════════════════════════════
+
+Après les tests réussis:
+
+1. Ajouter des données de test
+   python setup_db.py
+
+2. Explorer l'admin Django
+   http://127.0.0.1:8000/admin
+
+3. Tester les différentes sections
+   - Logiciels
+   - Licences
+   - Installations
+   - Éditeurs
+
+4. Consulter la documentation complète
+   SOFTWARE_MANAGEMENT_DOC.md
+
+
+═══════════════════════════════════════════════════════════════════════════════
+💡 CONSEILS
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ Garder les 2 terminaux ouverts pendant le développement
+✓ Consulter la console du navigateur (F12) pour déboguer
+✓ Consulter les logs Django si une erreur occur
+✓ Le WebSocket reconnecte automatiquement si déconnecté
+✓ Les données se synchronisent en temps réel entre les users
+
+
+═══════════════════════════════════════════════════════════════════════════════
+❓ BESOIN D'AIDE?
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Vérifier la console du navigateur (F12)
+2. Vérifier les logs des terminaux
+3. Consulter SOFTWARE_MANAGEMENT_DOC.md
+4. Vérifier la configuration dans .env files
+5. Relancer les serveurs
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ Vous êtes prêt! Bon développement! 🚀
+
+═══════════════════════════════════════════════════════════════════════════════
